@@ -8,7 +8,7 @@
 :root{color-scheme:light dark;--c1:#f0943c;--c2:#d97a28;--bg:light-dark(#ffeeb0,#3a2050);--card:light-dark(#fffaf2,#4d2f66);--ink:light-dark(#3b2140,#ffeae2);--soft:light-dark(#6b4a68,#d9b9cd);--line:light-dark(#f2c572,#7a559a);--go:light-dark(#0f6b62,#7fd9c6);--goink:light-dark(#fff,#1d2f2f);--hot:#e8476a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:100%}@supports(height:100dvh){body{height:100dvh}}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
 h1,h2{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
 button{font:700 16px/1.2 Nunito,system-ui,sans-serif;color:inherit;min-height:44px;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 14px;cursor:pointer}
@@ -35,8 +35,8 @@ nav{display:flex;gap:6px;flex-wrap:wrap}nav button{padding:6px 12px;font-size:15
 #home nav{justify-content:center}#home nav button{flex:0 1 auto;font-size:15px;padding:8px 13px}#hh{border-color:#ff4f74!important}
 </style>
 <div id="home"><svg id="ha" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div><h2 class="lg0" aria-label="Little Barangay"><span aria-hidden="true"><i>L</i><i>i</i><i>t</i><i>t</i><i>l</i><i>e</i></span><span aria-hidden="true"><i>B</i><i>a</i><i>r</i><i>a</i><i>n</i><i>g</i><i>a</i><i>y</i></span></h2><p>A cozy game about home, friends and feelings</p><button id="hp">Play</button><nav><button id="hc">Customize character</button><button id="hw">How to play</button><button id="hn" hidden>New game</button><button id="hl1">English</button><button id="hs1">Sound off</button><button id="hh">Real help</button></nav></div></div>
-<header><h1><button id="logo" aria-label="Little Barangay, welcome page">Little Barangay</button></h1><div id="when"></div>
-<nav><button id="deco">Decorate</button><button id="jar">Memory jar</button><button id="snd" aria-pressed="false">Sound off</button><button id="lang">English</button><button id="help">Real help</button></nav></header>
+<header><button id="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><h1><button id="logo" aria-label="Little Barangay, welcome page">Little Barangay</button></h1><div id="when"></div>
+<nav><button id="deco">Decorate</button><button id="jar">Memory jar</button><button id="snd" aria-pressed="false">Sound off</button><button id="lang">English</button><button id="help">Real help</button></nav><button id="hlp2">Real help</button></header>
 
 <style>
 #view{flex:1;min-height:200px;overflow-x:auto;overflow-y:hidden;background:var(--s2)}
@@ -65,7 +65,18 @@ nav{display:flex;gap:6px;flex-wrap:wrap}nav button{padding:6px 12px;font-size:15
 #held.sw1{animation:swg .35s}@keyframes swg{50%{transform:rotate(38deg)}}
 #view{--gs:#86d95f}#view.s1{--gs:#7ddcb0}#view.s2{--gs:#f2d25c}#view.s1:not(.dusk):not(.night){--h1:#a5ead8;--h2:#5fcfae;--gr:#48b594}#view.s2:not(.dusk):not(.night){--h1:#ffe07a;--h2:#e8c040;--gr:#d0a93a}#view.farm{--tn:#231a5c;--fd:0;background:var(--gs)}#view.farm.dusk{--tn:#d0486e;--fd:.2}#view.farm.night{--fd:.52}
 #tail{animation:tl 3s infinite ease-in-out;transform-origin:52px -14px}@keyframes tl{50%{transform:rotate(16deg)}}
-.lg,.arm{transform-box:fill-box;transform-origin:50% 0}.rays{animation:ry 60s linear infinite}@keyframes ry{to{transform:rotate(360deg)}}.step .lg.a,.step .arm.z{animation:sw .44s infinite ease-in-out}.step .lg.z,.step .arm.a{animation:sw .44s -.22s infinite ease-in-out}@keyframes sw{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-24deg)}}
+.lg,.arm{transform-box:fill-box;transform-origin:50% 0}.rays{animation:ry 60s linear infinite}@keyframes ry{to{transform:rotate(360deg)}}#menu,#hlp2,#pad{display:none}
+.mob{touch-action:manipulation;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.mob input,.mob textarea{user-select:text;-webkit-user-select:text}
+.mob #menu,.mob #hlp2{display:grid;place-items:center}.mob #menu{width:46px;padding:0}.mob #hlp2{padding:4px 14px;border-color:var(--hot);font-size:15px}.mob header{flex-wrap:nowrap;padding:6px 10px 18px;gap:10px}.mob header nav,.mob header h1{display:none}.mob #when{font-size:15px;flex:1}
+.mob #view{overflow:hidden;touch-action:none;position:relative}.mob #sc{min-width:0;aspect-ratio:auto;max-width:none}.mob .hot .tag{opacity:0!important}
+.mob #pad{display:block;position:relative;height:0;z-index:3}#joy{position:absolute;left:14px;bottom:14px;width:124px;height:124px;border-radius:50%;background:#fff6;border:3px solid #fffc;touch-action:none;box-shadow:0 2px 10px #0003}#knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:#ff4f74;border:4px solid #fff;pointer-events:none}
+#act{position:absolute;right:14px;bottom:20px;width:108px;height:108px;border-radius:50%;padding:8px;font-size:16px;line-height:1.1;background:#fff9;border:4px solid #fffc;color:#3b2140;overflow-wrap:anywhere;touch-action:manipulation;opacity:.6}#act.on{background:#ffd23f;opacity:1;box-shadow:0 5px 0 #b97a1099}#act.on:active{transform:translateY(4px);box-shadow:none}
+.mob footer{padding:8px 10px 10px;gap:6px}.mob #say{font-size:16px;min-height:44px;max-height:68px;overflow:auto;line-height:1.35}.mob #st{gap:2px 16px;flex-wrap:nowrap;justify-content:space-between}.mob #st div:nth-child(n+2):nth-child(-n+4){display:none}.mob #st .num{font-size:20px}.mob #dock{touch-action:pan-x;overscroll-behavior:contain;margin:0 -10px;padding:3px 10px 4px;scrollbar-width:none}.mob #dock::-webkit-scrollbar{display:none}.mob #dock button{min-height:50px}
+.mob dialog{width:calc(100vw - 16px);max-height:calc(100dvh - 16px);padding:22px 14px 14px;overscroll-behavior:contain}.mob .ops button{min-height:50px}.mob .wide .pip{width:8px;height:8px;margin-right:1px;border-width:1.5px}.mob .sk{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}.mob .sk button{font-size:15px;padding:6px}
+.mob #hl{width:112px}.mob #hq{left:130px;max-width:calc(100vw - 140px)}
+@media(max-width:600px){.mk>div:first-child{position:sticky;top:-6px;z-index:2;background:var(--card);display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:8px;align-items:center}.mk .sw{gap:8px}}
+@media(max-height:480px){.mob header{padding:3px 10px 13px}.mob header button{min-height:36px}.mob #menu{height:36px}.mob #st{display:none}.mob footer{padding:4px 10px}.mob footer #say{position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:66px;width:min(420px,44vw);min-height:0;max-height:64px;background:color-mix(in srgb,var(--card) 92%,transparent);border-radius:14px;padding:6px 12px;font-size:14px}.mob footer #say:empty{display:none}.mob #dock button{min-height:44px}.mob #joy{width:104px;height:104px;bottom:8px}.mob #act{width:92px;height:92px;bottom:10px;font-size:14px}#home>div{padding:8px}.lg0{font-size:30px;gap:2px;margin-bottom:6px}.lg0 span{display:inline-flex}#hp{padding:6px 24px;font-size:22px;margin-bottom:8px}#home p{margin-bottom:8px;font-size:15px}.mob .mk{grid-template-columns:180px minmax(0,1fr)}}
+.step .lg.a,.step .arm.z{animation:sw .44s infinite ease-in-out}.step .lg.z,.step .arm.a{animation:sw .44s -.22s infinite ease-in-out}@keyframes sw{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-24deg)}}
 .hd{animation:br 3.4s infinite ease-in-out}@keyframes br{50%{transform:translateY(1.5px)}}.step .hd{animation:hb .22s infinite alternate}@keyframes hb{to{transform:translateY(-2px)}}
 .eye{transform-box:fill-box;transform-origin:center;animation:bl 4.6s infinite}@keyframes bl{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
 .wag{transform-box:fill-box;transform-origin:100% 100%;animation:wg 1.8s infinite ease-in-out}@keyframes wg{50%{transform:rotate(12deg)}}
@@ -80,6 +91,7 @@ nav{display:flex;gap:6px;flex-wrap:wrap}nav button{padding:6px 12px;font-size:15
 .hrt{animation:pp 1.2s ease-out forwards}
 </style>
 <div id="hud" hidden><button id="hl"></button><button id="hq"></button></div><div id="view"><svg id="sc" viewBox="0 0 1200 760" role="group" aria-label="Your little house and farm. The main things here can also be chosen from the list below."></svg></div>
+<div id="pad"><div id="joy" aria-hidden="true"><i id="knob"></i></div><button id="act"></button></div>
 
 <style>
 footer{padding:10px 16px 12px;display:grid;gap:8px;max-width:1240px;width:100%;margin:0 auto}
@@ -1102,7 +1114,21 @@ const TL={
 "Farm, fish and cook. Visit the village. Then follow the purple sign to the Mist Woods.": "Magtanim, mamingwit at magluto. Bumisita sa barangay. Tapos sundan ang lilang karatula papunta sa Gubat ng Hamog.",
 "Be gentle": "Maging mabait",
 "You can't lose, crops never die, and small steps count. Rest whenever you need to.": "Hindi ka matatalo, hindi namamatay ang tanim, at bilang ang maliliit na hakbang. Magpahinga kapag kailangan mo.",
-"Little Barangay, welcome page": "Little Barangay, unang pahina"
+"Little Barangay, welcome page": "Little Barangay, unang pahina",
+"Menu": "Menu",
+"Look": "Tingnan",
+"Plant": "Itanim",
+"Harvest": "Anihin",
+"Pull weed": "Bunutin",
+"Use": "Gamitin",
+"Nothing near": "Walang malapit",
+"Turn sound off": "Patayin ang tunog",
+"Turn sound on": "Buksan ang tunog",
+"Welcome page": "Unang pahina",
+"Slide the red circle to walk. Press the yellow button to use what is near you.": "I-slide ang pulang bilog para maglakad. Pindutin ang dilaw na button para gamitin ang malapit sa 'yo.",
+"On a phone: slide the red circle to walk, then press the yellow button to use your tool. You can also slide your finger over the plots.": "Sa phone: i-slide ang pulang bilog para maglakad, tapos pindutin ang dilaw na button para gamitin ang gamit mo. Puwede ring padaanin ang daliri sa mga taniman.",
+"Slide the red circle, or tap a spot.": "I-slide ang pulang bilog, o pindutin ang isang lugar.",
+"Press the yellow button when you are near, tap them, or choose from the buttons below.": "Pindutin ang dilaw na button kapag malapit ka, pindutin mismo ang bagay, o pumili sa ibaba."
 };
 const EX=new Map,PT=[],memo=new Map,rx=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 for(const [k,v] of Object.entries(TL)){if(/\{\d\}/.test(k)){const n=[];PT.push([new RegExp('^'+k.split(/(\{\d\})/).map(q=>/^\{\d\}$/.test(q)?(n.push(q),'([^]*?)'):rx(q)).join('')+'$'),v,n,k.length])}else EX.set(k,v)}PT.sort((a,b)=>b[3]-a[3]);
@@ -1238,8 +1264,8 @@ ${hot('gate','Outside',1140,548,`<path d="M1076 690V600M1204 690V600" stroke="#7
 ${S.clouds.map(i=>{const p=[[640,345],[500,520]][i];return `<g class="hot cloud" data-c="${i}" tabindex="0" role="button" aria-label="A worry cloud" transform="translate(${p[0]} ${p[1]})"><g class="b">${cloudArt(i)}</g>${tag(0,-46,'A worry')}</g>`}).join('')}
 <g aria-hidden="true">${part()==='night'||part()==='dusk'?[...Array(Math.min(S.flies,30))].map((_,i)=>`<circle class="fly" style="animation-delay:-${i*.7}s" cx="${i%2?950+i*61%240:20+i*47%190}" cy="${470+i*67%190}" r="5"/>`).join(''):''}</g>`;
  place();panel()}
-function place(){const y=me.y??(me.f?456:686);$('me')?.setAttribute('transform',`translate(${me.x} ${y})`)}
-function follow(){const v=$('view');if(v.scrollWidth>v.clientWidth+4)v.scrollTo({left:me.x/1200*v.scrollWidth-v.clientWidth/2,behavior:calmMo?'auto':'smooth'})}
+function place(){const y=me.y??(me.f?456:686);$('me')?.setAttribute('transform',`translate(${me.x} ${y})`);if(mob)cam()}
+function follow(){const v=$('view');if(mob)return cam();if(v.scrollWidth>v.clientWidth+4)v.scrollTo({left:me.x/1200*v.scrollWidth-v.clientWidth/2,behavior:calmMo?'auto':'smooth'})}
 function panel(){
  $('when').textContent=`Day ${S.day}, ${clock()} · ${S.wn} · ${SEAS[se()]}`;
  const bar=(n,v)=>`<div>${n}<span class="bar" role="img" aria-label="${v} of 100"><i style="width:${v}%"></i></span></div>`;
@@ -1323,18 +1349,18 @@ ${[[122,178,90],[270,178,90],[960,190,130],[768,215,60]].map(g=>`<circle cx="${g
 ${S.t>3?[...Array(Math.min(S.flies,30))].map((_,i)=>`<circle class="fly" style="animation-delay:-${i*.7}s" cx="${40+i*211%1120}" cy="${290+i*97%350}" r="5"/>`).join(''):''}</g>
 ${S.clouds.map(i=>`<g class="hot cloud" data-c="${i}" tabindex="0" role="button" aria-label="A worry cloud" transform="translate(${[330,690][i]} ${[400,190][i]})"><g class="b">${cloudArt(i)}</g>${tag(0,-46,'A worry')}</g>`).join('')}<g id="pops" pointer-events="none"></g>`;
  mountMe()}
-function mountMe(){const o=$('objs'),m=document.createElementNS(SVGN,'g');m.id='me';m.dataset.y=fm.y;m.setAttribute('pointer-events','none');m.innerHTML=`<g id="flip">${me2()}<g id="held">${S.at==='farm'?TOOLART[tool]:''}</g></g>`;
+function mountMe(){if(mob)requestAnimationFrame(()=>cam(1));const o=$('objs'),m=document.createElementNS(SVGN,'g');m.id='me';m.dataset.y=fm.y;m.setAttribute('pointer-events','none');m.innerHTML=`<g id="flip">${me2()}<g id="held">${S.at==='farm'?TOOLART[tool]:''}</g></g>`;
  [...o.children].sort((a,b)=>a.dataset.y-b.dataset.y).forEach(c=>o.append(c));o.append(m);fplace();light();panel();alive()}
 function fplace(){const m=$('me');if(!m||!S.at)return;m.setAttribute('transform',`translate(${fm.x} ${fm.y}) scale(.88)`);$('flip')?.setAttribute('transform',`scale(${fm.d} 1)`);
  zsort(m,fm.y);
- const v=$('view');if(v.scrollWidth>v.clientWidth+4)v.scrollLeft=fm.x/1200*v.scrollWidth-v.clientWidth/2}
+ cam()}
 function pop(t,x=fm.x,y=fm.y-120){const p=$('pops');if(!p)return;const e=document.createElementNS(SVGN,'text');e.setAttribute('class','pop');e.setAttribute('x',x);e.setAttribute('y',y);e.textContent=t;p.append(e);setTimeout(()=>e.remove(),1300)}
 
 /* walking on the farm */
 function fmove(){if(fraf)return;let last=performance.now();const step=n=>{const dt=Math.min(50,n-last);last=n;let d=dt*.3,moved=false;
- if(!S.at||D.open){fraf=0;$('me')?.classList.remove('step');for(const k in keys)keys[k]=0;fgoal=null;queue=[];return}
- let kx=(keys.r||0)-(keys.l||0),ky=(keys.d||0)-(keys.u||0);
- if(kx||ky){fgoal=null;queue=[];const l=Math.hypot(kx,ky);fm.x+=kx/l*d;fm.y+=ky/l*d;if(kx)fm.d=kx;moved=true}
+ if(!S.at||D.open){fraf=0;$('me')?.classList.remove('step');for(const k in keys)keys[k]=0;jx=jy=0;fgoal=null;queue=[];return}
+ let kx=(keys.r||0)-(keys.l||0)+jx,ky=(keys.d||0)-(keys.u||0)+jy;
+ if(kx||ky){fgoal=null;queue=[];const l=Math.hypot(kx,ky);fm.x+=kx/l*d;fm.y+=ky/l*d;if(Math.abs(kx)>.15)fm.d=kx>0?1:-1;moved=true}
  else{if(!fgoal&&queue.length){const i=queue[0],[x,y]=tilePos(i);fgoal={x:x-2,y:y+58,fn:()=>{queue.shift();fm.d=1;use(i)}}}
   if(fgoal){const a=fgoal.x-fm.x,b=fgoal.y-fm.y,l=Math.hypot(a,b);if(calmMo)d=1e4;if(l<=d){fm.x=fgoal.x;fm.y=fgoal.y;const f=fgoal.fn;fgoal=null;moved=l>1;f&&f()}else{fm.x+=a/l*d;fm.y+=b/l*d;if(Math.abs(a)>2)fm.d=a>0?1:-1;moved=true}}}
  fm.x=Math.max(20,Math.min(1180,fm.x));fm.y=Math.max(264,Math.min(S.at!=='farm'?710:650,fm.y));fplace();$('me')?.classList.toggle('step',moved);
@@ -1381,7 +1407,7 @@ function talk(k){const p=NPC[k],lv=S.fr[k]/40|0,key=k+lv;
  const q=S.q&&S.q.w===k?S.q:null;
  ask(p.n,`${hearts(k)}<p class="thought" style="margin-top:10px">${p.L[(S.day+S.fr[k])%p.L.length]}</p>`,[...(q?[[`Hand over ${q.n} ${I[q.i][0].toLowerCase()}`,()=>{give(q.i,-q.n);const g=q.n*I[q.i][1]*2;S.gold+=g;S.fr[k]=Math.min(100,S.fr[k]+14);S.warm+=5;xp(12);S.q=null;logIt(`Helped ${p.n}`);save();draw();pop(`+₱${g}`);say(`${p.n} is so happy. You asked what someone needed, and you had it.`)},`Their request. You have ${bag(q.i)}.`,bag(q.i)<q.n,1]]:[]),...['Ask how they are','Share how I feel','Tell a joke'].map((l,i)=>[l,()=>{const id=k+i;if(!S.rp.includes(id)){S.rp.push(id);S.fr[k]=Math.min(100,S.fr[k]+3);S.link=lim(S.link+3);if(i===1){S.calm=lim(S.calm+6);logIt('Told someone how I feel')}save();panel()}blip(k==='jun'||k==='ben'||k==='dado'?190:300);tell(p.n,REPLY[k][i],()=>talk(k))}]),[S.gf.includes(k)?'Already gave a gift today':'Give a gift',()=>gift(k),'',S.gf.includes(k)||!Object.keys(S.bag).length],['See you']])}
 function gift(k){const p=NPC[k];ask(`A gift for ${p.n}`,'<p>What would you like to give?</p>',[...Object.keys(S.bag).map(i=>[`${I[i][0]} (${bag(i)})`,()=>{give(i,-1);const l=p.like.includes(i),c=I[i][2]>2;S.gf.push(k);S.fr[k]=Math.min(100,S.fr[k]+(i==='tsinelas'?2:(l?16:7)+(c?8:0)));S.link=lim(S.link+6);S.warm+=2;logIt(`Gave ${p.n} a gift`);save();draw();const j=spots()[k];pop(l?'Loves it!':'Thank you!',j[0]+40,j[1]-140);say(i==='tsinelas'?`${p.n} laughs until there are tears. "I'll look for the right foot."`:l?`"For me? This is my favorite!" ${p.n} holds it with both hands.`:`"Ay, salamat!" ${p.n} means it.`)}]),['Never mind']])}
-function goOut(){if(busy)return;goal=null;S.at='farm';fm={x:196,y:290,d:1};draw();save();if(!S.seen){S.seen=1;tell('Your farm',`Pick a tool below, then click a plot. Hoe the soil, plant seeds, water them. Hold and drag to work along a row.</p><p>Walk with your cursor, the arrow keys or WASD, and press E to use what's near you. Crops never die here. If you miss a day, they just wait for you.`)}else say(['rain','shower'].includes(S.w)?`The rain has watered everything for you. Some days get help from the sky.`:pick([`The grass is a little wet. Morning or not, it's good to be out.`,`The hens look up. The river goes on being a river.`,`Fresh air. Let your eyes rest on something far away.`]))}
+function goOut(){if(busy)return;goal=null;S.at='farm';fm={x:196,y:290,d:1};draw();save();if(!S.seen){S.seen=1;tell('Your farm',`Pick a tool below, then click a plot. Hoe the soil, plant seeds, water them. Hold and drag to work along a row.</p><p>${mob?'On a phone: slide the red circle to walk, then press the yellow button to use your tool. You can also slide your finger over the plots.</p><p>':''}Walk with your cursor, the arrow keys or WASD, and press E to use what's near you. Crops never die here. If you miss a day, they just wait for you.`)}else say(['rain','shower'].includes(S.w)?`The rain has watered everything for you. Some days get help from the sky.`:pick([`The grass is a little wet. Morning or not, it's good to be out.`,`The hens look up. The river goes on being a river.`,`Fresh air. Let your eyes rest on something far away.`]))}
 function goIn(){queue=[];fgoal=null;S.at='';me={x:905,f:0};draw();save();follow();say('Home. You leave your slippers by the door.');if(S.t>=3&&!S.ev)setTimeout(event,900)}
 function farmNight(){S.field.forEach(t=>{if(t.c&&t.w&&t.g<CROP[t.c][0])t.g++;t.w=0});S.tk=[];S.gf=[];S.pet=[];S.rp=[];S.wd={};S.hrt=maxH();S.eggs+=S.hens}
 function farmDawn(){if(['rain','shower'].includes(S.w))S.field.forEach(t=>{if(t.s)t.w=1});const e=mix(S.field.filter(t=>!t.c&&!t.x));if(S.field.filter(t=>t.x).length<5)e.slice(0,2).forEach(t=>t.x=1);
@@ -1393,8 +1419,7 @@ document.addEventListener('click',e=>{if(D.open||busy)return;const h=e.target.cl
 const KEYS={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',a:'l',d:'r',w:'u',s:'d',A:'l',D:'r',W:'u',S:'d'};
 addEventListener('keydown',e=>{if(homeOn||D.open||!S.name||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=KEYS[e.key];
  if(k){e.preventDefault();if(S.at){keys[k]=1;fmove()}else if(!busy)k==='l'||k==='r'?leadTo(me.x+(k==='l'?-70:70),me.f):leadTo(580,k==='u'?1:0)}
- else if(/^e$/i.test(e.key)&&!e.repeat&&!busy){if(S.at){const i=tileAt(fm.x+fm.d*30,fm.y-20),o=Object.entries(spots()).map(([k,s])=>[Math.hypot(s[0]-fm.x,s[1]-fm.y),k]).sort((a,b)=>a[0]-b[0])[0];if(i>=0){queue=[i];fmove()}else if(o[0]<110)visit(o[1])}
-  else{const o=Object.keys(A).filter(q=>A[q][2]===me.f).map(q=>[Math.abs(A[q][1]-me.x),q]).sort((a,b)=>a[0]-b[0])[0];if(o&&o[0]<90)choose(o[1])}}});
+ else if(/^e$/i.test(e.key)&&!e.repeat)act()});
 addEventListener('keyup',e=>{const k=KEYS[e.key];if(k)keys[k]=0});addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
 
 /* ---------- seasons, festivals, village ---------- */
@@ -1577,7 +1602,7 @@ function qcheck(){if(!S.name||homeOn)return;let g=0,x=0;const d=[];while(QL[S.qi
  $('hud').hidden=false;$('hl').innerHTML=`<b>Level ${S.lv}</b><span class="bar"><i style="width:${S.hrt/maxH()*100}%"></i></span><span class="bar x"><i style="width:${S.xp/LVT(S.lv)*100}%"></i></span>`;$('hq').innerHTML=QL[S.qi]?`<small>Quest</small><span>${QL[S.qi][0]}</span>`:'<small>Quest</small><span>Live gently</span>'}
 function quests(){if(busy||D.open)return;ask('Quests',`${QL[S.qi]?`<p class="thought">${QL[S.qi][0]}</p>`:'<p>You finished the main story. The clouds still visit, and you know how to sit with them.</p>'}<p><b>Side quests</b></p>${SIDE.map((q,i)=>{const v=Math.min(q[2],q[1]());return `<div class="qr ${S.sd.includes(i)?'ok':''}"><span>${q[0]}</span><b>${v}/${q[2]}</b><span class="bar"><i style="width:${v/q[2]*100}%"></i></span></div>`}).join('')}${S.qi?`<p style="margin-top:14px"><b>Finished</b></p><p>${QL.slice(0,S.qi).map(q=>`<span>${q[0]}</span>`).join('<br>')}</p>`:''}`,[['Close',null,'',0,1]])}
 function hero(){if(busy||D.open)return;ask('Your character',`<div class="hr"><svg viewBox="-50 -132 100 142" width="110" height="156" aria-hidden="true"><defs>${DEFS}</defs>${me2()}</svg><div><p class="num" data-raw>${esc(S.name)}</p><p><b>Level ${S.lv}</b><br><span>Heart ${S.hrt} of ${maxH()}</span><br><span>${LVT(S.lv)-S.xp} XP to the next level</span></p><button id="clk">Change your look</button></div></div>
- <p><b>Skills</b></p>${Object.keys(SK).map(k=>SK[k][1]<=S.lv?`<div class="note"><strong>${SK[k][0]}</strong><br><span>${SK[k][4]}</span></div>`:`<div class="note" style="opacity:.6"><strong>${SK[k][0]}</strong><br><span>Learn at level ${SK[k][1]}</span></div>`).join('')}
+ ${[['Calm',S.calm,'#2fb5c9'],['Connection',S.link,'#ff5f8f'],['Home',S.home,'#f28a1d']].map(q=>`<div class="qr"><span>${q[0]}</span><b>${q[1]}</b><span class="bar"><i style="width:${q[1]}%;background:${q[2]}"></i></span></div>`).join('')}<p><b>Skills</b></p>${Object.keys(SK).map(k=>SK[k][1]<=S.lv?`<div class="note"><strong>${SK[k][0]}</strong><br><span>${SK[k][4]}</span></div>`:`<div class="note" style="opacity:.6"><strong>${SK[k][0]}</strong><br><span>Learn at level ${SK[k][1]}</span></div>`).join('')}
  <p><b>Charms</b> <span>Wear up to two.</span></p>${S.ch.length?`<div class="sh">${S.ch.map(k=>`<button data-e="${k}" aria-pressed="${eq(k)}">${CH[k][0]}<small>${CH[k][1]}</small></button>`).join('')}</div>`:'<p>None yet. Look for chests in the Mist Woods.</p>'}
  <p style="margin-top:14px"><b>Book of feelings</b></p>${S.dex.length?S.dex.map(k=>`<div class="note fx"><svg viewBox="-75 -140 150 150" width="74" height="74" aria-hidden="true"><defs>${DEFS}</defs>${spirit(k,1)}</svg><div><strong>${SP[k][0]}</strong><br><span>${SP[k][4]}</span><br><small><b>What helps:</b> ${SP[k][1].map(q=>`<span>${SK[q][0]}</span>`).join(', ')}</small></div></div>`).join(''):'<p>Calm a feeling in the woods, and its page appears here.</p>'}`,[['Close',null,'',0,1]]);
  $('clk').onclick=()=>{shut();dressUp(0)};
@@ -1593,7 +1618,7 @@ function battle(ty,ar,boss,won){if(tired())return;S.en=Math.max(0,S.en-1);const 
  const ui=()=>{$('h1').textContent=`${S.hrt}/${maxH()}`;$('h2').style.width=S.hrt/maxH()*100+'%';$('s1').textContent=`${Math.max(0,st)}/${MX}`;$('s2').style.width=Math.max(0,st)/MX*100+'%';$('f1').innerHTML=[...Array(10)].map((_,i)=>`<span class="pip ${i<fo?'on':''}"></span>`).join('');$('sh1').textContent=sh?`Shield: ${sh} turns`:'';
   const f=food();$('sk').innerHTML=Object.keys(SK).filter(k=>SK[k][1]<=S.lv).map(k=>`<button data-s2="${k}" ${lock||fo<SK[k][2]?'disabled':''}>${SK[k][0]}<small>${SK[k][2]} focus</small>${S.know.includes(ty+k)?'<small class="hp">Helps a lot</small>':''}</button>`).join('')+(f?`<button data-s2="eat" ${lock?'disabled':''}>Eat ${I[f][0]}<small>Heals ${I[f][2]*5} heart</small></button>`:'');
   $('sk').querySelectorAll('[data-s2]').forEach(b=>b.onclick=()=>go(b.dataset.s2))};
- const timing=cb=>{if(calmMo)return cb(1.2);$('tm').hidden=false;$('sk').hidden=true;const b=D.querySelector('#tm .hoop i');let x=0,d=1,n=0,last=performance.now(),end=false;const f=t=>{if(over||end)return;x+=d*Math.min(50,t-last)*.085;last=t;if(x>100){x=100;d=-1;n++}if(x<0){x=0;d=1;n++}b.style.left=x+'%';if(n>3)return hit();raf=requestAnimationFrame(f)};const hit=()=>{if(end||over)return;end=true;$('tm').hidden=true;$('sk').hidden=false;const w=eq('bell')?22:14;cb(Math.abs(x-50)<w?1.5:1)};raf=requestAnimationFrame(f);$('nw').onclick=hit;$('nw').focus({preventScroll:true})};
+ const timing=cb=>{if(calmMo)return cb(1.2);$('tm').hidden=false;$('sk').hidden=true;const b=D.querySelector('#tm .hoop i');let x=0,d=1,n=0,last=performance.now(),end=false;const f=t=>{if(over||end)return;x+=d*Math.min(50,t-last)*.085;last=t;if(x>100){x=100;d=-1;n++}if(x<0){x=0;d=1;n++}b.style.left=x+'%';if(n>3)return hit();raf=requestAnimationFrame(f)};const hit=()=>{if(end||over)return;end=true;$('tm').hidden=true;$('sk').hidden=false;const w=eq('bell')?22:14;cb(Math.abs(x-50)<w?1.5:1)};raf=requestAnimationFrame(f);$('nw').onclick=hit;$('nw').focus({preventScroll:true});$('nw').scrollIntoView({block:'nearest'})};
  const go=k=>{if(lock||over)return;lock=true;if(k==='eat'){const f=food();give(f,-1);const h=I[f][2]*5;S.hrt=Math.min(maxH(),S.hrt+h);fl(160,110,`+${h}`,'#fff');tx('You take a slow bite. Warm food helps a tired heart.');ui();return later(foe,1300)}
   fo-=SK[k][2];ui();tx(SK[k][0]);timing(m=>{const good=P[1].includes(k);let p=SK[k][3]+S.lv*.8;if(k==='name'){if(!named)p+=4;named=true;if(eq('note'))p+=4}if(k==='help'&&eq('band'))p+=5;p=Math.round(p*m*(good?1.7:1));st-=p;let h=0;if(k==='breathe')h=5+S.lv;if(k==='ground')h=3;if(k==='help')h=5;if(k==='limit')sh=3;S.hrt=Math.min(maxH(),S.hrt+h);if(good&&!S.know.includes(ty+k))S.know.push(ty+k);
    jolt('b2',k==='step'||k==='move'?16:9);spark(470,150,{breathe:'#bfe6ea',name:'#fff',step:'#8ff0d8',kind:'#ff9fb0',ground:'#9ad07a',limit:'#ffd23f',help:'#ffd23f',move:'#8ff0d8',accept:'#fff3cf'}[k]);fl(470,90,`-${p}`,'#ffe98a');if(h)fl(160,110,`+${h}`,'#fff');note(good?784:523,.07);if(m>1.3)note(988,.06,.1);if(k==='breathe')hiss(.05,600,1.2);
@@ -1654,10 +1679,9 @@ function leadTo(x,up){
   me.y=y;if(y===456)me.f=1;if(y===686)me.f=0;place();
   if(!P.length&&!hold){goal=null;roam=0;$('me').classList.remove('step');follow();return}
   $('me').classList.toggle('step',!!P.length);roam=requestAnimationFrame(step)};roam=requestAnimationFrame(step)}}
-$('view').addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0&&!e.target.closest('.hot')){hold=true;lead(e,1)}});
-addEventListener('pointermove',e=>{if(hold)e.buttons&1?lead(e):hold=false});
+$('view').addEventListener('pointerdown',e=>{if(e.button===0&&e.isPrimary&&!e.target.closest('.hot')){hold=true;if(e.pointerType!=='mouse')try{$('view').setPointerCapture(e.pointerId)}catch{}lead(e,1)}});
+addEventListener('pointermove',e=>{if(hold&&e.isPrimary&&jid==null)e.buttons&1?lead(e):hold=false});
 for(const t of['pointerup','pointercancel','blur'])addEventListener(t,()=>hold=false);
-$('view').addEventListener('click',e=>{if(e.pointerType!=='mouse'&&e.detail&&!e.target.closest('.hot'))lead(e,1)});
 function walk(x,f,done){busy=true;goal=null;const pts=route(x,f);
  let y=me.y??fy(me.f),last=performance.now();$('me').classList.add('step');
  const end=()=>{me={x,f};place();foot();$('me')?.classList.remove('step');follow();busy=false;done&&done()};
@@ -1728,6 +1752,28 @@ $('help').onclick=()=>{if(busy||must&&D.open)return;ask('Talk to a real person',
 document.addEventListener('click',e=>{const h=e.target.closest('[data-a],[data-c]');if(!h||busy||D.open)return;if(h.dataset.c!=null)return cloud(+h.dataset.c);const a=h.dataset.a;a==='cat'?cat():a==='sleep'?sleep():choose(a)});
 $('sc').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.closest('.hot')?.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 
+/* ---------- phone controls: joystick, one action button, following camera ---------- */
+const mq=matchMedia('(pointer:coarse),(max-width:700px)');let mob=mq.matches,jx=0,jy=0,jid=null,near=null,camR=0;
+function fit(){mob=mq.matches;document.body.classList.toggle('mob',mob);const v=$('view'),s=$('sc');if(!mob){s.style.width=s.style.height='';return}const W=v.clientWidth,H=v.clientHeight,k=Math.max(W/1200,H/760);s.style.width=1200*k+'px';s.style.height=760*k+'px';cam(1)}
+function cam(now){const v=$('view');if(!mob){if(v.scrollWidth>v.clientWidth+4)v.scrollLeft=(S.at?fm.x:me.x)/1200*v.scrollWidth-v.clientWidth/2;return}const s=$('sc'),w=s.clientWidth||v.scrollWidth,h=s.clientHeight||v.scrollHeight,x=(S.at?fm.x:me.x)/1200*w-v.clientWidth/2,y=(S.at?fm.y-40:(me.y??(me.f?456:686))-60)/760*h-v.clientHeight/2;const e=now||calmMo?1:.18,a=v.scrollLeft,b=v.scrollTop;v.scrollLeft=a+(x-a)*e;v.scrollTop=b+(y-b)*e;if(!now&&!camR&&Math.abs(v.scrollLeft-a)+Math.abs(v.scrollTop-b)>.4)camR=requestAnimationFrame(()=>{camR=0;cam()})}
+const TOOLN={hand:'Look',hoe:'Hoe',water:'Water',seed:'Plant'};
+/* what the action button (or the E key) would use right now */
+function target(){if(busy||D.open||homeOn)return null;const L=[];
+ if(!S.at){if(me.y!=null&&me.y!==456&&me.y!==686)return null;for(const k in A)if(A[k][2]===me.f)L.push([Math.abs(A[k][1]-me.x),A[k][0],()=>choose(k)]);if(!me.f)L.push([Math.abs(738-me.x)-6,'Miso',cat]);S.clouds.forEach(i=>{if((i?0:1)===me.f)L.push([Math.abs((i?520:650)-me.x)-4,'A worry',()=>cloud(i)])});L.sort((a,b)=>a[0]-b[0]);return L[0]&&L[0][0]<80?L[0]:null}
+ const i=tileAt(fm.x+fm.d*30,fm.y-20);if(i>=0){const t=S.field[i];return [0,t.c&&t.g>=CROP[t.c][0]?'Harvest':t.x?'Pull weed':TOOLN[tool],()=>{queue=[i];fmove()}]}
+ const sp=spots();for(const k in sp){const n=NP[k]?.at===S.at?NP[k]:null;L.push([Math.hypot((n?n.x:sp[k][0])-fm.x,(n?n.y:sp[k][1])-fm.y),null,()=>visit(k),k])}if(S.at==='farm')S.clouds.forEach(i=>L.push([Math.hypot([330,690][i]-fm.x,[470,290][i]-fm.y),'A worry',()=>cloud(i)]));
+ L.sort((a,b)=>a[0]-b[0]);const b=L[0];if(!b||b[0]>125){return Math.hypot(mw.x-fm.x,mw.y-fm.y)<80?[0,'Miso',()=>visit('miso')]:null}if(!b[1])b[1]=$('objs')?.querySelector(`[data-f="${b[3]}"]`)?.getAttribute('aria-label')||$('sc').querySelector(`[data-f="${b[3]}"]`)?.getAttribute('aria-label')||'Use';return b}
+function act(){const t=target();if(t){navigator.vibrate?.(12);t[2]()}}
+let lastL='';function hint(){if(!mob||homeOn)return;near=target();const b=$('act'),l=near?tr(near[1]):'';if(l!==lastL){lastL=l;b.textContent=l;b.classList.toggle('on',!!near);b.setAttribute('aria-label',l||tr('Nothing near'))}
+ if(!S.at&&jid!=null&&!busy&&!D.open){const mid=me.y!=null&&me.y!==456&&me.y!==686;if(Math.abs(jy)>.55&&Math.abs(jy)>Math.abs(jx))leadTo(580,jy<0?1:0);else if(!mid&&Math.abs(jx)>.3)leadTo(me.x+Math.sign(jx)*80,me.f)}}
+setInterval(hint,110);
+const joy=$('joy'),knob=$('knob'),jmove=e=>{const r=joy.getBoundingClientRect(),R=r.width/2;let x=(e.clientX-r.left-R)/R,y=(e.clientY-r.top-R)/R;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}knob.style.transform=`translate(${x*R*.55}px,${y*R*.55}px)`;const q=l<.22;jx=q?0:x;jy=q?0:y;if(S.at&&!q)fmove()},jend=()=>{jid=null;jx=jy=0;knob.style.transform='';if(!S.at&&goal&&(me.y==null||me.y===456||me.y===686))goal=null};
+joy.addEventListener('pointerdown',e=>{e.preventDefault();if(D.open||busy)return;jid=e.pointerId;try{joy.setPointerCapture(jid)}catch{}jmove(e)});joy.addEventListener('pointermove',e=>{if(e.pointerId===jid)jmove(e)});for(const t of['pointerup','pointercancel','lostpointercapture'])joy.addEventListener(t,e=>{if(e.pointerId===jid)jend()});
+$('act').addEventListener('click',act);
+$('menu').onclick=()=>{if(busy||D.open)return;ask('Menu','',[['Bag',bagUi],['Quests',quests],['Your character',hero],['Decorate',()=>$('deco').click()],['Memory jar',()=>$('jar').click()],[play?'Turn sound off':'Turn sound on',()=>$('snd').click()],[LG==='tl'?'English':'Taglish',()=>$('lang').click()],['Welcome page',showHome],['Close',null,'',0,1]])};
+$('hlp2').onclick=()=>$('help').click();
+new ResizeObserver(fit).observe($('view'));mq.addEventListener?.('change',fit);
+
 /* ---------- your look, and the welcome page ---------- */
 const SKIN=['#ffe0c7','#f3c6a0','#e8b088','#d99a6c','#b97a4e','#8d5836','#5f3a26'],HAIR=['#3a2230','#17131f','#6b3a22','#a9632f','#e0a33e','#d8493f','#ff7fa8','#7a5cd0','#2f9fb5','#d9d4de'],COL=['#e8476a','#0f8a7e','#f2a81d','#6a63c9','#ff8a5c','#3f9be0','#5bbf5a','#ff9ccb','#fff4ef','#3b3f5c'];
 const STY=[['bun','Bun'],['short','Short'],['bob','Bob'],['long','Long'],['pony','Ponytail'],['braids','Braids'],['curly','Curly'],['spiky','Spiky'],['hijab','Hijab']],OUT=[['shirt','T-shirt'],['stripes','Stripes'],['heart','Heart shirt'],['overalls','Overalls'],['hoodie','Hoodie'],['dress','Dress']],HAT=[['none','None'],['salakot','Salakot'],['capp','Cap'],['flower','Gumamela'],['ears','Cat ears'],['ribbon','Ribbon'],['crown','Flower crown']],GLS=[['none','None'],['round','Glasses'],['sun','Sunglasses']],CATC=[['Orange','#f0943c','#d97a28'],['Gray','#9aa3b5','#737c90'],['Black','#4a4358','#2d2838'],['Cream','#f6dcb0','#dcae74'],['Pink','#ff9fc0','#e0709a']];
@@ -1767,13 +1813,13 @@ function homeArt(){const e=$('ha');if(!e)return;const NB={nena:{shirt:'#a05fd8',
  ${pt('nena',455,640,1.15)}${pt('ben',300,628,1.05)}${pt('jun',755,642,1.15,-1)}${pt('lira',890,630,1.05,-1)}<g transform="translate(600 712) scale(1.5)">${me2()}</g><g transform="translate(700 722) scale(1.2)">${MISO}</g><g transform="translate(1010 650) scale(1.3)"><ellipse rx="17" ry="4" fill="#2b1a4a" opacity=".2"/><path d="M-20-24q-4 18 18 18q22 0 20-22l0-12q-9-8-14 2q-2 8-10 8z" fill="#fff"/><path d="M8-42q4-8 7-1q5-5 5 4z" fill="#e23b3b"/><circle cx="12" cy="-32" r="2.2" fill="#2b1a28"/><path d="M18-31l9 3-9 3z" fill="#f2a81d"/><path d="M-4 0v-8M5 0v-8" stroke="#e8932c" stroke-width="3"/></g>`;
  $('hp').innerHTML=S.name?`<span>Continue</span><small>Day ${S.day}, level ${S.lv}</small>`:'<span>Play</span>';$('hn').hidden=!S.name;$('hs1').textContent=play?'Sound on':'Sound off';$('hl1').textContent=LG==='tl'?'English':'Taglish'}
 function showHome(){if(busy||D.open)return;goal=null;fgoal=null;queue=[];homeOn=true;homeArt();$('home').hidden=false;document.querySelector('#hp').focus({preventScroll:true})}
-function enterGame(){homeOn=false;$('home').hidden=true;draw();follow();alive();flush()}
-function begin(){enterGame();tell('Day 1: foggy',DAYS[0].i,()=>checkin(()=>say(`Welcome home, ${S.name}. Click to walk and tap things to use them. When you're ready, the farm is right outside.`)))}
+function enterGame(){homeOn=false;$('home').hidden=true;draw();fit();follow();alive();flush()}
+function begin(){enterGame();tell('Day 1: foggy',DAYS[0].i,()=>checkin(()=>say(mob?'Slide the red circle to walk. Press the yellow button to use what is near you.':`Welcome home, ${S.name}. Click to walk and tap things to use them. When you're ready, the farm is right outside.`)))}
 const start=()=>dressUp(1,begin);
 const wipe=()=>ask('Start over?',`<p>This clears your house, jar and journal in this browser. It can't be undone.</p>`,[['Keep my house'],['Clear it and start over',()=>{S=fresh();me={x:620,f:0};goal=null;tool='hand';notes=[];save();draw();homeArt();start()}]]);
 $('hp').onclick=()=>{if(!S.name)return start();enterGame();say(`Welcome back, ${S.name}. The house kept your place.`);if(S.t>=3&&!S.ev)setTimeout(event,1500)};
 $('hc').onclick=()=>S.name?dressUp(0):start();$('hn').onclick=wipe;
-$('hw').onclick=()=>ask('How to play',`<p><b>Walk</b><br><span>Click a spot, hold and drag, or use the arrow keys or WASD.</span></p><p><b>Use things</b><br><span>Click them, press E, or choose from the buttons below the picture.</span></p><p><b>Grow and explore</b><br><span>Farm, fish and cook. Visit the village. Then follow the purple sign to the Mist Woods.</span></p><p><b>Be gentle</b><br><span>You can't lose, crops never die, and small steps count. Rest whenever you need to.</span></p>`,[['Okay',null,'',0,1]]);
+$('hw').onclick=()=>ask('How to play',`<p><b>Walk</b><br><span>${mob?'Slide the red circle, or tap a spot.':'Click a spot, hold and drag, or use the arrow keys or WASD.'}</span></p><p><b>Use things</b><br><span>${mob?'Press the yellow button when you are near, tap them, or choose from the buttons below.':'Click them, press E, or choose from the buttons below the picture.'}</span></p><p><b>Grow and explore</b><br><span>Farm, fish and cook. Visit the village. Then follow the purple sign to the Mist Woods.</span></p><p><b>Be gentle</b><br><span>You can't lose, crops never die, and small steps count. Rest whenever you need to.</span></p>`,[['Okay',null,'',0,1]]);
 $('hh').onclick=()=>ask('Talk to a real person',HELP,[['Back',null,'',0,1]]);
 $('hs1').onclick=()=>{$('snd').click();homeArt()};$('hl1').onclick=()=>{setLang(LG==='tl'?'en':'tl');homeArt()};$('logo').onclick=showHome;
 
